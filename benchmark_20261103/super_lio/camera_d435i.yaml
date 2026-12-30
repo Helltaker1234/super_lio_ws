@@ -1,0 +1,29 @@
+/**:
+  ros__parameters:
+    camera:
+      model: Pinhole
+      # HKisland  HKairport
+      width: 640
+      height: 360
+      scale: 1.0
+      fx: 454.6972351074219
+      fy: 454.3711853027344
+      cx: 325.50006103515625
+      cy: 185.2296600341797
+      d0: 0.0
+      d1: 0.0
+      d2: 0.0
+      d3: 0.0
+
+      # AMtown AMvalley
+      # width: 2448
+      # height: 2048
+      # scale: 0.25
+      # fx: 1453.88
+      # fy: 1452.85
+      # cx: 1182.53
+      # cy: 1045.82
+      # d0: -0.052
+      # d1: 0.1168
+      # d2: 0.0015
+      # d3: 0.00013

@@ -7,3 +7,10 @@ install
 .catkin_workspace
 .catkin_tools
 src/CMakeLists.txt
+# Local build and replay artifacts
+__pycache__/
+*.pyc
+/build_*.log
+/validation*/
+
+/validation*progress.log

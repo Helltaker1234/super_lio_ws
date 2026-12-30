@@ -1,0 +1,14 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1110 00:08:12.566713 21460 ROSWrapper.cpp:15] [32m ---> [Param] map/save_map: false[0m
+I1110 00:08:12.567494 21460 ROSWrapper.cpp:193] [32m ---> [Params]: Load from ROS2 parameter server.[0m
+I1110 00:08:12.567713 21460 ROSWrapper.cpp:281] [32m ---> Using Lidar type: LIVOX[0m
+ ---> OctVoxMap init. Resolution: 0.5 Capacity: 2000000
+I1110 00:08:12.585052 21460 super_lio.cpp:86] [32m ---> [SuperLIO]: initialized.[0m
+I1110 00:08:25.065691 21460 super_lio.cpp:94] [32m ---> [SuperLIO]: KF init done[0m
+I1110 00:08:25.466490 21460 super_lio.cpp:103] [32m ---> [SuperLIO]: Map init done[0m
+[INFO] [1794237219.686251989] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+I1110 00:13:39.686765 21460 timer.h:40] >>> ===== Printing run time =====
+I1110 00:13:39.686839 21460 timer.h:46] > [ [DownSample] ] average time usage: 0.245607 ms , called times: 3109
+I1110 00:13:39.686908 21460 timer.h:46] > [ [Observe] ] average time usage: 8.1055 ms , called times: 3109
+I1110 00:13:39.686941 21460 timer.h:46] > [ [Undistort] ] average time usage: 0.586902 ms , called times: 3109
+I1110 00:13:39.686966 21460 timer.h:46] > [ [UpdateMap] ] average time usage: 0.62275 ms , called times: 3109

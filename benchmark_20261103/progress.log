@@ -1,0 +1,24 @@
+{"stage": "playing", "backend": "fast_livo_no_camera", "pid": 15921}
+{"backend": "fast_livo_no_camera", "elapsed_s": 30, "bag_s": 28, "odom": 288, "lidar": 292, "cpu_pct": 85.0, "rss_mib": 363.3}
+{"backend": "fast_livo_no_camera", "elapsed_s": 60, "bag_s": 58, "odom": 588, "lidar": 592, "cpu_pct": 86.2, "rss_mib": 590.1}
+{"backend": "fast_livo_no_camera", "elapsed_s": 90, "bag_s": 89, "odom": 888, "lidar": 892, "cpu_pct": 84.0, "rss_mib": 798.1}
+{"backend": "fast_livo_no_camera", "elapsed_s": 120, "bag_s": 119, "odom": 1188, "lidar": 1192, "cpu_pct": 89.8, "rss_mib": 799.2}
+{"backend": "fast_livo_no_camera", "elapsed_s": 150, "bag_s": 149, "odom": 1488, "lidar": 1492, "cpu_pct": 97.0, "rss_mib": 825.2}
+{"backend": "fast_livo_no_camera", "elapsed_s": 180, "bag_s": 179, "odom": 1788, "lidar": 1792, "cpu_pct": 97.0, "rss_mib": 861.6}
+{"backend": "fast_livo_no_camera", "elapsed_s": 210, "bag_s": 209, "odom": 2088, "lidar": 2092, "cpu_pct": 91.0, "rss_mib": 879.8}
+{"backend": "fast_livo_no_camera", "elapsed_s": 240, "bag_s": 239, "odom": 2388, "lidar": 2392, "cpu_pct": 101.2, "rss_mib": 912.6}
+{"backend": "fast_livo_no_camera", "elapsed_s": 270, "bag_s": 268, "odom": 2688, "lidar": 2692, "cpu_pct": 105.0, "rss_mib": 1003.6}
+{"backend": "fast_livo_no_camera", "elapsed_s": 300, "bag_s": 298, "odom": 2988, "lidar": 2992, "cpu_pct": 97.0, "rss_mib": 1029.9}
+{"stage": "completed", "backend": "fast_livo_no_camera", "command": ["/home/zenith/fast_ws/install/fast_livo/lib/fast_livo/fastlivo_mapping", "--ros-args", "--params-file", "/home/zenith/fast_ws/src/FAST-LIVO2/config/rough_260623.yaml", "--params-file", "/home/zenith/fast_ws/src/FAST-LIVO2/config/camera_d435i.yaml", "-p", "use_sim_time:=true", "-p", "common.img_en:=0", "-p", "debug.runtime_log_en:=false", "-p", "debug.file_log_en:=false"], "pid": 15921, "wall_s": 315.83372037700065, "player_exit_code": 0, "received_lidar": 3118, "received_odom": 3115, "invalid_odom": 0, "first_stamp": 1786422261.428954, "last_stamp": 1786422572.8004367, "max_odom_arrival_gap_s": 0.16037347400015278, "total_cpu_s": 286.12, "all_outputs_hz": 9.99945446216483, "end_temperature_c": {"cpu-thermal": 40.812, "soc2-thermal": 40.593, "soc0-thermal": 39.343, "gpu-thermal": 40.25, "tj-thermal": 40.812, "soc1-thermal": 40.218}}
+{"stage": "playing", "backend": "super_lio", "pid": 16060}
+{"backend": "super_lio", "elapsed_s": 30, "bag_s": 28, "odom": 254, "lidar": 292, "cpu_pct": 45.6, "rss_mib": 58.7}
+{"backend": "super_lio", "elapsed_s": 60, "bag_s": 58, "odom": 554, "lidar": 592, "cpu_pct": 46.0, "rss_mib": 61.1}
+{"backend": "super_lio", "elapsed_s": 90, "bag_s": 88, "odom": 854, "lidar": 892, "cpu_pct": 46.0, "rss_mib": 65.3}
+{"backend": "super_lio", "elapsed_s": 120, "bag_s": 118, "odom": 1154, "lidar": 1192, "cpu_pct": 48.5, "rss_mib": 66.8}
+{"backend": "super_lio", "elapsed_s": 150, "bag_s": 149, "odom": 1454, "lidar": 1492, "cpu_pct": 46.5, "rss_mib": 73.0}
+{"backend": "super_lio", "elapsed_s": 180, "bag_s": 179, "odom": 1754, "lidar": 1792, "cpu_pct": 47.0, "rss_mib": 75.3}
+{"backend": "super_lio", "elapsed_s": 210, "bag_s": 209, "odom": 2054, "lidar": 2092, "cpu_pct": 44.0, "rss_mib": 76.9}
+{"backend": "super_lio", "elapsed_s": 240, "bag_s": 239, "odom": 2354, "lidar": 2392, "cpu_pct": 51.5, "rss_mib": 79.5}
+{"backend": "super_lio", "elapsed_s": 270, "bag_s": 269, "odom": 2654, "lidar": 2692, "cpu_pct": 45.5, "rss_mib": 81.5}
+{"backend": "super_lio", "elapsed_s": 300, "bag_s": 298, "odom": 2954, "lidar": 2992, "cpu_pct": 47.5, "rss_mib": 92.2}
+{"stage": "completed", "backend": "super_lio", "command": ["/home/zenith/super_lio_ws/install/super_lio/lib/super_lio/super_lio_node", "--ros-args", "--params-file", "/home/zenith/super_lio_ws/src/super_lio/config/salon_260811.yaml", "-r", "/lio/odom:=/aft_mapped_to_init", "-r", "/lio/path:=/path", "-r", "/lio/cloud_world:=/cloud_registered"], "pid": 16060, "wall_s": 315.8333754209998, "player_exit_code": 0, "received_lidar": 3118, "received_odom": 3080, "invalid_odom": 0, "first_stamp": 1786422264.895566, "last_stamp": 1786422572.7964199, "max_odom_arrival_gap_s": 0.1577800289996958, "total_cpu_s": 143.20999999999998, "all_outputs_hz": 10.000043792364574, "end_temperature_c": {"cpu-thermal": 40.5, "soc2-thermal": 40.25, "soc0-thermal": 38.812, "gpu-thermal": 40.031, "tj-thermal": 40.625, "soc1-thermal": 39.687}}

@@ -1,0 +1,31 @@
+[INFO] [1793675106.289294891] [laserMapping]: Found parameter: camera.model, value: Pinhole
+[INFO] [1793675106.289792315] [laserMapping]: Found parameter: camera.width, value: 640
+[INFO] [1793675106.289839581] [laserMapping]: Found parameter: camera.height, value: 360
+[INFO] [1793675106.289876990] [laserMapping]: Found parameter: camera.scale, value: 1.000000
+[INFO] [1793675106.289911519] [laserMapping]: Found parameter: camera.fx, value: 454.697235
+[INFO] [1793675106.289941760] [laserMapping]: Found parameter: camera.fy, value: 454.371185
+[INFO] [1793675106.289972417] [laserMapping]: Found parameter: camera.cx, value: 325.500061
+[INFO] [1793675106.290002594] [laserMapping]: Found parameter: camera.cy, value: 185.229660
+[INFO] [1793675106.290030883] [laserMapping]: Found parameter: camera.d0, value: 0.000000
+[INFO] [1793675106.290058628] [laserMapping]: Found parameter: camera.d1, value: 0.000000
+[INFO] [1793675106.290087173] [laserMapping]: Found parameter: camera.d2, value: 0.000000
+[INFO] [1793675106.290115461] [laserMapping]: Found parameter: camera.d3, value: 0.000000
+scale: 1
+[INFO] [1793675106.476208423] [FFMPEGPublisher]: using libav encoder: libx264
+[WARN] [1793675106.476589811] [laserMapping]: gop_size not set, defaulting to 10. This may severely affect lag and performance!
+intrinsic: 454.697235, 454.371185, 325.500061, 185.229660
+width: 640, height: 360, scale: 1.000000
+[INFO] [1793675112.854921868] []: IMU Initializing: 3.3 %
+[WARN] [1793675112.855056144] []: Reset ImuProcess
+[INFO] [1793675112.862883660] []: IMU Initializing: 33.3 %
+[INFO] [1793675112.945812759] []: IMU Initializing: 63.3 %
+[INFO] [1793675112.945929979] []: IMU Initials: Gravity: -0.8578 -0.1502 -9.7713 0.9953; acc covarience: 0.50000000 0.50000000 0.50000000; gry covarience: 0.30000000 0.30000000 0.30000000 
+
+[INFO] [1793675112.945952507] []: IMU Initials: ba covarience: 0.00010000 0.00010000 0.00010000; bg covarience: 0.00010000 0.00010000 0.00010000
+FIRST LIDAR FRAME!
+[ LIO ]: No point!!!
+[ LIO ]: No point!!!
+Gravity Alignment Starts
+Gravity Alignment Finished
+[ LIO ]: No point!!!
+[INFO] [1793675274.386859650] [rclcpp]: signal_handler(SIGINT/SIGTERM)

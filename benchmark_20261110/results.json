@@ -1,0 +1,76 @@
+[
+  {
+    "backend": "super_lio",
+    "command": [
+      "/home/zenith/super_lio_ws/install/super_lio/lib/super_lio/super_lio_node",
+      "--ros-args",
+      "--params-file",
+      "/home/zenith/super_lio_ws/src/super_lio/config/salon_260811.yaml",
+      "-p",
+      "lio.eva.timer:=true",
+      "-r",
+      "/lio/odom:=/aft_mapped_to_init",
+      "-r",
+      "/lio/path:=/path",
+      "-r",
+      "/lio/cloud_world:=/cloud_registered"
+    ],
+    "pid": 21460,
+    "wall_s": 321.24818811299974,
+    "player_exit_code": 0,
+    "received_lidar": 3118,
+    "received_odom": 3109,
+    "invalid_odom": 0,
+    "first_stamp": 1786422261.9934988,
+    "last_stamp": 1786422572.7964199,
+    "max_odom_arrival_gap_s": 0.15995648099942628,
+    "total_cpu_s": 145.31,
+    "all_outputs_hz": 9.999690046093924,
+    "end_temperature_c": {
+      "cpu-thermal": 40.875,
+      "soc2-thermal": 40.625,
+      "soc0-thermal": 39.25,
+      "gpu-thermal": 40.562,
+      "tj-thermal": 40.875,
+      "soc1-thermal": 40.218
+    }
+  },
+  {
+    "backend": "fast_livo_no_camera",
+    "command": [
+      "/home/zenith/fast_ws/install/fast_livo/lib/fast_livo/fastlivo_mapping",
+      "--ros-args",
+      "--params-file",
+      "/home/zenith/fast_ws/src/FAST-LIVO2/config/rough_260623.yaml",
+      "--params-file",
+      "/home/zenith/fast_ws/src/FAST-LIVO2/config/camera_d435i.yaml",
+      "-p",
+      "use_sim_time:=true",
+      "-p",
+      "common.img_en:=0",
+      "-p",
+      "debug.runtime_log_en:=true",
+      "-p",
+      "debug.file_log_en:=false"
+    ],
+    "pid": 21946,
+    "wall_s": 320.8752164180005,
+    "player_exit_code": 0,
+    "received_lidar": 3118,
+    "received_odom": 3115,
+    "invalid_odom": 0,
+    "first_stamp": 1786422261.4384146,
+    "last_stamp": 1786422572.7981126,
+    "max_odom_arrival_gap_s": 0.16606792400034465,
+    "total_cpu_s": 288.32000000000005,
+    "all_outputs_hz": 9.99961195590617,
+    "end_temperature_c": {
+      "cpu-thermal": 41.343,
+      "soc2-thermal": 41.031,
+      "soc0-thermal": 39.718,
+      "gpu-thermal": 40.906,
+      "tj-thermal": 41.343,
+      "soc1-thermal": 40.656
+    }
+  }
+]

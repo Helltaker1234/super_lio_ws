@@ -66,6 +66,7 @@ public:
   }
 
   void pub_odom(const NavState&);
+  void pub_cloud_local(const BASIC::CloudPtr& pc, double time);
   void pub_cloud_world(const BASIC::CloudPtr& pc, double time);
   void pub_cloud2planner(const BASIC::CloudPtr& pc, double time);
   void pub_cloud_world_pose(const BASIC::CloudPtr& pc, 
@@ -88,6 +89,11 @@ private:
   void imuHandler(const sensor_msgs::msg::Imu::SharedPtr msg);
   void livoxHandler(const livox_ros_driver2::msg::CustomMsg::SharedPtr msg);
   void stdMsgHandler(const sensor_msgs::msg::PointCloud2::SharedPtr msg);
+
+  std::string world_frame_, body_frame_;
+  bool salon_compat_ = false;
+  double salon_max_z_ = 1.0;
+  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_cloud_body_, pub_cloud_filtered_;
 
   void setupParams();
   void setupIO();

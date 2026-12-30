@@ -1,0 +1,9 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1794237236.743320779] [rosbag2_storage]: Opened database '/home/zenith/ros2bag/260811_132420_sensor/260811_132420_sensor_0.db3' for READ_ONLY.
+[INFO] [1794237236.743489105] [rosbag2_player]: Set rate to 1
+[INFO] [1794237236.758205150] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1794237236.758356002] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1794237236.758392484] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1794237236.758421221] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1794237236.758447781] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1794237236.758657676] [rosbag2_player]: Sleep 5000000000 ns
+[INFO] [1794237241.759663654] [rosbag2_storage]: Opened database '/home/zenith/ros2bag/260811_132420_sensor/260811_132420_sensor_0.db3' for READ_ONLY.

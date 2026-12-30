@@ -1,0 +1,46 @@
+{
+  "common_stages": [
+    {
+      "stage": "Downsampling",
+      "fast_mean_ms": 0.666770786516854,
+      "fast_p95_ms": 0.7052999999999997,
+      "super_mean_ms": 0.245607,
+      "super_p95_ms": null,
+      "saved_wall_ms": 0.42116378651685393,
+      "reduction_pct": 63.16470292841905,
+      "fast_over_super_ratio": 2.7147873900860073,
+      "fast_count": 3115,
+      "super_count": 3109
+    },
+    {
+      "stage": "Matching + state update",
+      "fast_mean_ms": 34.39630754414125,
+      "fast_p95_ms": 40.45519999999999,
+      "super_mean_ms": 8.1055,
+      "super_p95_ms": null,
+      "saved_wall_ms": 26.290807544141252,
+      "reduction_pct": 76.43497055723758,
+      "fast_over_super_ratio": 4.243576280814417,
+      "fast_count": 3115,
+      "super_count": 3109
+    },
+    {
+      "stage": "Map update",
+      "fast_mean_ms": 8.389398394863562,
+      "fast_p95_ms": 10.618499999999996,
+      "super_mean_ms": 0.62275,
+      "super_p95_ms": null,
+      "saved_wall_ms": 7.766648394863562,
+      "reduction_pct": 92.57694091174308,
+      "fast_over_super_ratio": 13.471534957629164,
+      "fast_count": 3115,
+      "super_count": 3109
+    }
+  ],
+  "super_undistort": {
+    "mean_ms": 0.586902,
+    "count": 3109
+  },
+  "fast_native_total_mean_ms": 43.7416658105939,
+  "scope_note": "Native timed normal frames over entire bag, not the CPU-summary 10\u2013310s window. Durations are stage wall-clock times, not summed-thread CPU time. FAST native ICP = StateEstimation; Super Observe = matching + ESKF. FAST map_update includes covariance propagation before UpdateVoxelMap; Super UpdateMap includes point transformation + insertion. FAST IMU/deskew, mapSliding and some output are outside native total; Super Output and callbacks are outside its four timers. Native total scopes differ: do not compare their totals or allocate overall CPU savings from these durations."
+}

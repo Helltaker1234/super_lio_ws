@@ -274,11 +274,15 @@ ROSWrapper::ROSWrapper(const rclcpp::NodeOptions& options)
 : rclcpp::Node("super_lio", options)
 {
   LoadParamFromRos(*this);
+  world_frame_ = declare_parameter<std::string>("world_frame", "world");
+  body_frame_ = declare_parameter<std::string>("body_frame", "imu");
+  salon_compat_ = declare_parameter<bool>("salon_compat", false);
+  salon_max_z_ = declare_parameter<double>("salon_max_z", 1.0);
   LOG(INFO) << GREEN << " ---> Using Lidar type: "
             << lidarTypeToString(g_lidar_type) << RESET;
 
-  msg2uav_.header.frame_id = "world";
-  path_.header.frame_id = "world";
+  msg2uav_.header.frame_id = world_frame_;
+  path_.header.frame_id = world_frame_;
 
   setupIO();
 }
@@ -323,6 +327,9 @@ void ROSWrapper::setupIO(){
   }
 
   /// output ======================================
+  if (salon_compat_) pub_cloud_filtered_ = create_publisher<sensor_msgs::msg::PointCloud2>("/livox/lidar_filtered", 10);
+  pub_cloud_body_ = create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered_local", 10);
+
   pub_odom_ = this->create_publisher<nav_msgs::msg::Odometry>(
       "/lio/odom", 100);
 
@@ -408,8 +415,8 @@ void ROSWrapper::imuHandler(const sensor_msgs::msg::Imu::SharedPtr msg){
 
     odom_imu.header.stamp = msg->header.stamp;
     odom_robo.header.stamp = msg->header.stamp;
-    odom_imu.header.frame_id = "world";
-    odom_robo.header.frame_id = "world";
+    odom_imu.header.frame_id = world_frame_;
+    odom_robo.header.frame_id = world_frame_;
     pub_imu_odom_->publish(odom_imu);
     pub_robo_odom_->publish(odom_robo);
   }
@@ -567,7 +574,8 @@ bool ROSWrapper::sync_measure(MeasureGroup& meas){
 
 void ROSWrapper::pub_odom(const NavState& state){
   nav_msgs::msg::Odometry odom;
-  odom.header.frame_id = "world";
+  odom.header.frame_id = world_frame_;
+  odom.child_frame_id = body_frame_;
 
   odom.header.stamp = toRosTime(state.timestamp);
   odom.pose.pose.position.x = state.p[0];
@@ -580,9 +588,11 @@ void ROSWrapper::pub_odom(const NavState& state){
   odom.pose.pose.orientation.z = temp_q[2];
   odom.pose.pose.orientation.w = temp_q[3];
 
-  odom.twist.twist.linear.x = state.v[0];
-  odom.twist.twist.linear.y = state.v[1];
-  odom.twist.twist.linear.z = state.v[2];
+  // ESKF velocity is in world coordinates; Salon expects body velocity.
+  const V3 velocity = salon_compat_ ? V3(state.R.R_.transpose() * state.v) : state.v;
+  odom.twist.twist.linear.x = velocity[0];
+  odom.twist.twist.linear.y = velocity[1];
+  odom.twist.twist.linear.z = velocity[2];
 
   pub_odom_->publish(odom);    // imu frame -> lidar frequency
 
@@ -617,8 +627,8 @@ void ROSWrapper::pub_odom(const NavState& state){
   geometry_msgs::msg::TransformStamped tf_msg;
 
   tf_msg.header.stamp = odom.header.stamp;
-  tf_msg.header.frame_id = "world";
-  tf_msg.child_frame_id = "imu";
+  tf_msg.header.frame_id = world_frame_;
+  tf_msg.child_frame_id = body_frame_;
 
   tf_msg.transform.translation.x = state.p[0];
   tf_msg.transform.translation.y = state.p[1];
@@ -641,10 +651,32 @@ void ROSWrapper::pub_odom(const NavState& state){
 }
 
 
+void ROSWrapper::pub_cloud_local(const CloudPtr& pc, double time){
+  if (!salon_compat_) return;
+  sensor_msgs::msg::PointCloud2 cloud;
+  pcl::toROSMsg(*pc, cloud);
+  cloud.header.frame_id = body_frame_;
+  cloud.header.stamp = toRosTime(time);
+  pub_cloud_body_->publish(cloud);
+  // Salon directly applies odometry to its input cloud, so points must really
+  // be in the IMU/body frame, not just relabeled raw LiDAR points.
+  PointCloudType filtered;
+  filtered.reserve(pc->size());
+  for (const auto& pt : pc->points) {
+    if (std::isfinite(pt.x) && std::isfinite(pt.y) && std::isfinite(pt.z)
+        && pt.z <= salon_max_z_) filtered.push_back(pt);
+  }
+  pcl::toROSMsg(filtered, cloud);
+  cloud.header.frame_id = body_frame_;
+  cloud.header.stamp = toRosTime(time);
+  pub_cloud_filtered_->publish(cloud);
+}
+
+
 void ROSWrapper::pub_cloud_world(const CloudPtr& pc, double time){
   sensor_msgs::msg::PointCloud2 cloud;
   pcl::toROSMsg(*pc, cloud);
-  cloud.header.frame_id = "world";
+  cloud.header.frame_id = world_frame_;
   cloud.header.stamp = toRosTime(time);
   pub_cloud_world_->publish(cloud);
 }
@@ -656,7 +688,7 @@ void ROSWrapper::pub_cloud2planner(const CloudPtr& pc, double time){
         "/lio/robo/cloud_world", 10);
   sensor_msgs::msg::PointCloud2 cloud;
   pcl::toROSMsg(*pc, cloud);
-  cloud.header.frame_id = "world";
+  cloud.header.frame_id = world_frame_;
   cloud.header.stamp = toRosTime(time);
   pub_cloud2robot_->publish(cloud);
 }
@@ -722,7 +754,7 @@ void ROSWrapper::pub_processing_time(double time,
 
 void ROSWrapper::set_global_map(const BASIC::CloudPtr& global_map){
   pcl::toROSMsg(*global_map, global_map_msg_);
-  global_map_msg_.header.frame_id = "world";
+  global_map_msg_.header.frame_id = world_frame_;
 
   static auto global_map_pub =
     this->create_publisher<sensor_msgs::msg::PointCloud2>(
