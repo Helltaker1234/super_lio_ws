@@ -2,7 +2,7 @@
   ros__parameters:
 
     salon_compat: true
-    salon_max_z: 1.0
+    salon_max_z: 1.0  # Metres above the IMU origin along robot Z (odom_robo rotation)
                                                                                                                                    
     lio.map.save_map: false
     lio.map.if_filter: true

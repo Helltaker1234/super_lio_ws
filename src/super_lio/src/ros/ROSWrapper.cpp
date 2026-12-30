@@ -662,9 +662,14 @@ void ROSWrapper::pub_cloud_local(const CloudPtr& pc, double time){
   // be in the IMU/body frame, not just relabeled raw LiDAR points.
   PointCloudType filtered;
   filtered.reserve(pc->size());
+  // Measure along robot Z from the IMU origin. Keep published points in IMU coordinates.
+  const M3 R_robot_imu = g_odom_robo.R_.transpose();
   for (const auto& pt : pc->points) {
-    if (std::isfinite(pt.x) && std::isfinite(pt.y) && std::isfinite(pt.z)
-        && pt.z <= salon_max_z_) filtered.push_back(pt);
+    if (!std::isfinite(pt.x) || !std::isfinite(pt.y) || !std::isfinite(pt.z)) continue;
+    const double height = R_robot_imu(2, 0) * pt.x +
+                          R_robot_imu(2, 1) * pt.y +
+                          R_robot_imu(2, 2) * pt.z;
+    if (height <= salon_max_z_) filtered.push_back(pt);
   }
   pcl::toROSMsg(filtered, cloud);
   cloud.header.frame_id = body_frame_;
